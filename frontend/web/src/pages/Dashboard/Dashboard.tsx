@@ -3,6 +3,7 @@ import StatCard from '../../components/dashboard/StatCard';
 import CropHealthChart from '../../components/dashboard/CropHealthChart';
 import DiseaseRiskCard from '../../components/dashboard/DiseaseRiskCard';
 import WeatherCard from '../../components/dashboard/WeatherCard';
+import FieldReports from '../../components/dashboard/FieldReports';
 import './Dashboard.css';
 
 const stats = [
@@ -25,6 +26,10 @@ export default function Dashboard() {
                 <CropHealthChart />
                 <DiseaseRiskCard />
                 <WeatherCard/>
+            </section>
+
+            <section className="reports-row">
+                <FieldReports />
             </section>
         </div>
     );

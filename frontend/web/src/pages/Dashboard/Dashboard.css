@@ -28,3 +28,7 @@
         grid-template-columns: 1fr;
     }
 }
+
+.reports-row {
+    margin-top: 20px;
+}
