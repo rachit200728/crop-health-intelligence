@@ -1,0 +1,92 @@
+.risk-card h2 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.gauge {
+    width: 100%;
+    max-width: 240px;
+    display: block;
+    margin: 0 auto 12px;
+}
+
+.gauge-track,
+.gauge-fill {
+    fill: none;
+    stroke-width: 14;
+    stroke-linecap: round;
+}
+
+.gauge-track {
+    stroke: var(--sage-100);
+}
+
+.gauge-fill {
+    stroke: var(--sage-700);
+}
+
+.gauge-value {
+    font-size: 26px;
+    font-weight: 600;
+    fill: var(--text);
+}
+
+.gauge-label {
+    font-size: 9px;
+    fill: var(--text-muted);
+}
+
+.threat-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.threat {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.risk-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.risk-dot.high {
+    background: var(--risk-high);
+}
+
+.risk-dot.medium {
+    background: var(--risk-medium);
+}
+
+.risk-dot.low {
+    background: var(--sage-600);
+}
+
+.threat-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.threat-name {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.threat-field {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.threat-level {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: capitalize;
+}

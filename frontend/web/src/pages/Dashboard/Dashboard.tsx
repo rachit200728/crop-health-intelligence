@@ -1,6 +1,8 @@
 import { Sprout, HeartPulse, Bug, ShieldAlert } from 'lucide-react';
 import StatCard from '../../components/dashboard/StatCard';
 import CropHealthChart from '../../components/dashboard/CropHealthChart';
+import DiseaseRiskCard from '../../components/dashboard/DiseaseRiskCard';
+import WeatherCard from '../../components/dashboard/WeatherCard';
 import './Dashboard.css';
 
 const stats = [
@@ -21,6 +23,8 @@ export default function Dashboard() {
 
             <section className="main-row">
                 <CropHealthChart />
+                <DiseaseRiskCard />
+                <WeatherCard/>
             </section>
         </div>
     );

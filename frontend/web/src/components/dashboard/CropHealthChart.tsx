@@ -1,4 +1,4 @@
-import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis } from 'recharts';
+import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import './CropHealthChart.css';
 
 const data = [
@@ -46,8 +46,10 @@ export default function CropHealthChart() {
                                 <stop offset="100%" stopColor="#4f7560" stopOpacity={0} />
                             </linearGradient>
                         </defs>
+                        <YAxis hide domain={[60, 100]} />
                         <XAxis
                             dataKey="week"
+                            interval={0}
                             axisLine={false}
                             tickLine={false}
                             tick={{ fontSize: 12, fill: '#8a8a85' }}
