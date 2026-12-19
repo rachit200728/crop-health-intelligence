@@ -1,5 +1,6 @@
 import Sidebar from './components/layout/Sidebar';
 import Header from './components/layout/Header';
+import Dashboard from './pages/Dashboard/Dashboard';
 import './App.css';
 
 export default function App() {
@@ -9,7 +10,7 @@ export default function App() {
       <div className="app-body">
         <Sidebar />
         <main className="app-main">
-          <div className="card">Dashboard cards coming next</div>
+          <Dashboard />
         </main>
       </div>
     </div>
