@@ -24,3 +24,12 @@ class FieldOut(CamelModel):
     health: int | None
     risk: Severity | None
     last_scan: str
+
+class AlertOut(CamelModel):
+    id: int
+    disease: str
+    crop: str
+    region: str
+    severity: Severity
+    cases: int
+    reported: str
