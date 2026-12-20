@@ -1,0 +1,75 @@
+.farms-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.farms-title {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.farms-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.farms-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.farms-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 260px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    color: var(--text-muted);
+}
+
+.farms-search input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.farms-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 999px;
+    background: var(--ink);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.farms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.farms-empty {
+    font-size: 14px;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 40px 20px;
+}
