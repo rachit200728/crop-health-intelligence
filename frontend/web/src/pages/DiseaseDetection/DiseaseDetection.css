@@ -1,0 +1,23 @@
+.detection {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.result-empty h2 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.result-empty p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+@media (max-width: 1100px) {
+    .detection {
+        grid-template-columns: 1fr;
+    }
+}
