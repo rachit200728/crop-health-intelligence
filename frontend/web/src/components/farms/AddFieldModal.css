@@ -90,3 +90,8 @@
     font-weight: 500;
     cursor: pointer;
 }
+
+.modal-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

@@ -1,19 +1,15 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { X } from 'lucide-react';
+import type { NewField } from '../../services/fieldService';
+import { getErrorMessage } from '../../utils/error';
 import './AddFieldModal.css';
 
 const crops = ['Wheat', 'Rice', 'Maize', 'Sugarcane', 'Potato', 'Tomato', 'Cotton'];
 
-interface NewField {
-    name: string;
-    crop: string;
-    areaAcres: number;
-}
-
 interface AddFieldModalProps {
     onClose: () => void;
-    onAdd: (field: NewField) => void;
+    onAdd: (field: NewField) => Promise<void>;
 }
 
 export default function AddFieldModal({ onClose, onAdd }: AddFieldModalProps) {
@@ -21,6 +17,7 @@ export default function AddFieldModal({ onClose, onAdd }: AddFieldModalProps) {
     const [crop, setCrop] = useState(crops[0]);
     const [area, setArea] = useState('');
     const [error, setError] = useState('');
+    const [submitting, setSubmitting] = useState(false);
 
     useEffect(() => {
         function onKeyDown(e: KeyboardEvent) {
@@ -30,8 +27,10 @@ export default function AddFieldModal({ onClose, onAdd }: AddFieldModalProps) {
         return () => window.removeEventListener('keydown', onKeyDown);
     }, [onClose]);
 
-    function handleSubmit(e: FormEvent) {
+    async function handleSubmit(e: FormEvent) {
         e.preventDefault();
+        if (submitting) return;
+
         const areaNumber = Number(area);
         if (!name.trim()) {
             setError('Please enter a field name.');
@@ -41,7 +40,15 @@ export default function AddFieldModal({ onClose, onAdd }: AddFieldModalProps) {
             setError('Area must be a number greater than 0.');
             return;
         }
-        onAdd({ name: name.trim(), crop, areaAcres: areaNumber });
+
+        setError('');
+        setSubmitting(true);
+        try {
+            await onAdd({ name: name.trim(), crop, areaAcres: areaNumber });
+        } catch (err) {
+            setError(getErrorMessage(err));
+            setSubmitting(false);
+        }
     }
 
     return (
@@ -97,8 +104,8 @@ export default function AddFieldModal({ onClose, onAdd }: AddFieldModalProps) {
 
                     {error && <p className="modal-error">{error}</p>}
 
-                    <button type="submit" className="modal-submit">
-                        Add field
+                    <button type="submit" className="modal-submit" disabled={submitting}>
+                        {submitting ? 'Adding...' : 'Add field'}
                     </button>
                 </form>
             </div>

@@ -84,3 +84,64 @@
         width: auto;
     }
 }
+
+.farms-add:disabled {
+    background: var(--sage-100);
+    color: var(--text-muted);
+    cursor: not-allowed;
+}
+
+.farms-skeleton {
+    height: 150px;
+    animation: farms-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes farms-pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .farms-skeleton {
+        animation: none;
+    }
+}
+
+.farms-banner {
+    margin-bottom: 16px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: #fdecec;
+    color: var(--risk-high);
+    font-size: 13px;
+}
+
+.farms-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 40px 20px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.farms-retry {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 999px;
+    background: var(--ink);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
