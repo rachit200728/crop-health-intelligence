@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from app.routers import fields
 
 app = FastAPI(title="Crop Health Intelligence API")
 
@@ -14,3 +15,5 @@ app.add_middleware(
 @app.get("/api/health")
 def health():
     return {"status": "ok"}
+
+app.include_router(fields.router)
