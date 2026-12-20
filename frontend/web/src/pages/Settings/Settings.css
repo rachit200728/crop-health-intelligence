@@ -1,0 +1,170 @@
+.settings {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 720px;
+}
+
+.set-section h2 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.set-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.set-fields label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.set-fields input {
+    padding: 10px 14px;
+    border: 1px solid var(--sage-100);
+    border-radius: 12px;
+    background: var(--surface);
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+}
+
+.set-fields input:focus {
+    border-color: var(--sage-600);
+    box-shadow: 0 0 0 3px var(--sage-50);
+}
+
+.set-label {
+    margin: 4px 0 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.set-segment {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.set-seg-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.set-seg-btn:hover {
+    color: var(--text);
+}
+
+.set-seg-btn.active {
+    background: var(--ink);
+    color: white;
+}
+
+.set-toggles {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.set-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.set-toggle-title {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.set-toggle-hint {
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.set-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.set-status {
+    font-size: 13px;
+}
+
+.set-error {
+    color: var(--risk-high);
+}
+
+.set-saved {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--sage-700);
+}
+
+.set-unsaved {
+    color: var(--text-muted);
+}
+
+.set-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.set-reset {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+}
+
+.set-save {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 999px;
+    background: var(--ink);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.set-save:disabled {
+    background: var(--sage-100);
+    color: var(--text-muted);
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .set-fields {
+        grid-template-columns: 1fr;
+    }
+}
