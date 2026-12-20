@@ -25,6 +25,16 @@
 
 @media (max-width: 1100px) {
     .main-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .main-row>.chart-card {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-row {
         grid-template-columns: 1fr;
     }
 }

@@ -176,3 +176,9 @@
         transform: rotate(360deg);
     }
 }
+
+@media (max-width: 600px) {
+    .result-main {
+        flex-wrap: wrap;
+    }
+}

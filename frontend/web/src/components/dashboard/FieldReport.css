@@ -102,3 +102,14 @@
     background: var(--sage-50);
     color: var(--sage-700);
 }
+
+.report-text {
+    flex: 1;
+    min-width: 0;
+}
+
+@media (max-width: 600px) {
+    .report-time {
+        display: none;
+    }
+}

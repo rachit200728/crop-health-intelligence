@@ -14,4 +14,15 @@
 
 .app-main {
   flex: 1;
+  min-width: 0;
+}
+
+@media(max-width: 768px ) {
+  .app-frame {
+    margin: 0;
+    padding: 20px 16px 96px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    border-radius: 0;
+  }
 }

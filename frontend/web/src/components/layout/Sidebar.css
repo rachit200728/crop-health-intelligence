@@ -40,3 +40,31 @@
     background: var(--ink);
     color: white;
 }
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        top: auto;
+        bottom: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 50;
+        flex-direction: row;
+        width: auto;
+        height: auto;
+        min-height: 0;
+        padding: 8px 14px;
+        gap: 12px;
+        box-shadow: 0 6px 24px rgba(31, 36, 33, 0.14);
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        gap: 8px;
+    }
+
+    .nav-item {
+        width: 44px;
+        height: 44px;
+    }
+}
