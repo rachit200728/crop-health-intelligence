@@ -6,10 +6,11 @@ interface ResultCardProps {
     hasFile: boolean;
     status: AnalysisStatus;
     result: DetectionResult | null;
+    errorMessage: string;
     onAnalyze: () => void;
 }
 
-export default function ResultCard({ hasFile, status, result, onAnalyze }: ResultCardProps) {
+export default function ResultCard({ hasFile, status, result, errorMessage, onAnalyze }: ResultCardProps) {
     if (status === 'done' && result) {
         return (
             <div className="card result-card">
@@ -58,7 +59,7 @@ export default function ResultCard({ hasFile, status, result, onAnalyze }: Resul
 
             <p className="waiting-text">
                 {status === 'loading' && 'Analyzing your photo...'}
-                {status === 'error' && 'Something went wrong. Please try again.'}
+                {status === 'error' && (errorMessage || 'Something went wrong. Please try again.')}
                 {status === 'idle' &&
                     (hasFile
                         ? 'Photo ready. Click Analyze to detect disease.'

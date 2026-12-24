@@ -33,3 +33,11 @@ class AlertOut(CamelModel):
     severity: Severity
     cases: int
     reported: str
+
+class DetectionOut(CamelModel):
+    disease: str
+    crop: str
+    confidence: int
+    severity: Severity
+    description: str
+    actions: list[str]
