@@ -1,19 +1,27 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
+from sqlalchemy import select
+from sqlalchemy.orm import Session
 
+from app.db import get_db
+from app.models import Alert
 from app.schemas import AlertOut
+from app.timeago import time_ago
 
 router = APIRouter(prefix="/api/alerts", tags=["alerts"])
 
-_alerts: list[AlertOut] = [
-    AlertOut(id=1, disease="Leaf blight", crop="Wheat", region="North Block", severity="high", cases=48, reported="2 hours ago"),
-    AlertOut(id=2, disease="Brown spot", crop="Rice", region="River Block", severity="high", cases=31, reported="5 hours ago"),
-    AlertOut(id=3, disease="Powdery mildew", crop="Wheat", region="East Block", severity="medium", cases=22, reported="Yesterday"),
-    AlertOut(id=4, disease="Late blight", crop="Potato", region="Hill Block", severity="medium", cases=17, reported="Yesterday"),
-    AlertOut(id=5, disease="Rust", crop="Wheat", region="South Block", severity="low", cases=9, reported="2 days ago"),
-    AlertOut(id=6, disease="Leaf curl", crop="Tomato", region="Valley Block", severity="low", cases=6, reported="3 days ago"),
-]
-
 
 @router.get("", response_model=list[AlertOut])
-def list_alerts():
-    return _alerts
+def list_alerts(db: Session = Depends(get_db)):
+    rows = db.scalars(select(Alert).order_by(Alert.reported_at.desc())).all()
+    return [
+        AlertOut(
+            id=a.id,
+            disease=a.disease,
+            crop=a.crop,
+            region=a.region,
+            severity=a.severity,
+            cases=a.cases,
+            reported=time_ago(a.reported_at).capitalize(),
+        )
+        for a in rows
+    ]

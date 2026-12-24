@@ -1,8 +1,23 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.routers import fields, alerts, detection
 
-app = FastAPI(title="Crop Health Intelligence API")
+from app import models  # noqa: F401  (importing registers the tables)
+from app.db import Base, SessionLocal, engine
+from app.routers import alerts, detection, fields
+from app.seed import seed
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    Base.metadata.create_all(bind=engine)
+    with SessionLocal() as db:
+        seed(db)
+    yield
+
+
+app = FastAPI(title="Crop Health Intelligence API", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -15,6 +30,7 @@ app.add_middleware(
 @app.get("/api/health")
 def health():
     return {"status": "ok"}
+
 
 app.include_router(fields.router)
 app.include_router(alerts.router)
