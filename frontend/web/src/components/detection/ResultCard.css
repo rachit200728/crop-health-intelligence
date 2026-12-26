@@ -182,3 +182,17 @@
         flex-wrap: wrap;
     }
 }
+
+.saved-note {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    margin-bottom: 16px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--sage-50);
+    color: var(--sage-700);
+    font-size: 13px;
+    font-weight: 500;
+}

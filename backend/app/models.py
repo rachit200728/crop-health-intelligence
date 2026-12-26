@@ -1,6 +1,7 @@
 from datetime import datetime
 
-from sqlalchemy import CheckConstraint, DateTime, String, func
+from sqlalchemy import JSON, CheckConstraint, DateTime, ForeignKey, String, Text, func
+
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db import Base
@@ -38,3 +39,20 @@ class Alert(Base):
     severity: Mapped[str] = mapped_column(String(10))
     cases: Mapped[int]
     reported_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+class Detection(Base):
+    __tablename__ = "detections"
+    __table_args__ = (
+        CheckConstraint("severity IN ('high', 'medium', 'low')", name="ck_detections_severity_valid"),
+        CheckConstraint("confidence BETWEEN 0 AND 100", name="ck_detections_confidence_range"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    field_id: Mapped[int] = mapped_column(ForeignKey("fields.id", ondelete="CASCADE"), index=True)
+    disease: Mapped[str] = mapped_column(String(80))
+    crop: Mapped[str] = mapped_column(String(40))
+    confidence: Mapped[int]
+    severity: Mapped[str] = mapped_column(String(10))
+    description: Mapped[str] = mapped_column(Text)
+    actions: Mapped[list[str]] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

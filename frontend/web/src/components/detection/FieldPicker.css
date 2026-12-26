@@ -1,0 +1,37 @@
+.picker-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.picker-label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.picker-select {
+    max-width: 420px;
+    padding: 10px 14px;
+    border: 1px solid var(--sage-100);
+    border-radius: 12px;
+    background: var(--surface);
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+}
+
+.picker-select:focus {
+    border-color: var(--sage-600);
+    box-shadow: 0 0 0 3px var(--sage-50);
+}
+
+.picker-select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.picker-hint {
+    font-size: 13px;
+    color: var(--text-muted);
+}

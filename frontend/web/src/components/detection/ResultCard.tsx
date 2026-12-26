@@ -1,4 +1,4 @@
-import { Loader2, ScanSearch } from 'lucide-react';
+import { Check, Loader2, ScanSearch } from 'lucide-react';
 import type { AnalysisStatus, DetectionResult } from '../../types/detection';
 import './ResultCard.css';
 
@@ -7,10 +7,11 @@ interface ResultCardProps {
     status: AnalysisStatus;
     result: DetectionResult | null;
     errorMessage: string;
+    savedTo: string | null;
     onAnalyze: () => void;
 }
 
-export default function ResultCard({ hasFile, status, result, errorMessage, onAnalyze }: ResultCardProps) {
+export default function ResultCard({ hasFile, status, result, errorMessage, savedTo, onAnalyze }: ResultCardProps) {
     if (status === 'done' && result) {
         return (
             <div className="card result-card">
@@ -45,6 +46,12 @@ export default function ResultCard({ hasFile, status, result, errorMessage, onAn
                         <li key={action}>{action}</li>
                     ))}
                 </ul>
+
+                {savedTo && (
+                    <p className="saved-note">
+                        <Check size={14} /> Saved to {savedTo}
+                    </p>
+                )}
 
                 <button className="analyze-btn secondary" onClick={onAnalyze}>
                     Analyze again

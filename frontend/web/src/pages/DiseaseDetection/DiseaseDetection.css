@@ -10,3 +10,7 @@
         grid-template-columns: 1fr;
     }
 }
+
+.detection>.picker-card {
+    grid-column: 1 / -1;
+}
