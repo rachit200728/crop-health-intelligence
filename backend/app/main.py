@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app import models  # noqa: F401  (importing registers the tables)
 from app.db import Base, SessionLocal, engine
-from app.routers import alerts, detection, fields
+from app.routers import alerts, dashboard, detection, fields
 from app.seed import seed
 
 
@@ -35,3 +35,4 @@ def health():
 app.include_router(fields.router)
 app.include_router(alerts.router)
 app.include_router(detection.router)
+app.include_router(dashboard.router)

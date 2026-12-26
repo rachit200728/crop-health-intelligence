@@ -8,13 +8,11 @@ from sqlalchemy.orm import Session
 from app.db import get_db
 from app.models import Detection, Field
 from app.schemas import DetectionOut
+from app.scoring import HEALTH_BY_SEVERITY
 
 router = APIRouter(prefix="/api/detect", tags=["detection"])
 
 MAX_BYTES = 5 * 1024 * 1024
-
-# Placeholder until the real model: turns a scan's severity into a field health score.
-_HEALTH_BY_SEVERITY = {"high": 60, "medium": 78, "low": 92}
 
 _samples: list[DetectionOut] = [
     DetectionOut(
@@ -96,7 +94,7 @@ def detect(
                 actions=list(result.actions),
             )
         )
-        field.health = _HEALTH_BY_SEVERITY[result.severity]
+        field.health = HEALTH_BY_SEVERITY[result.severity]
         field.risk = result.severity
         field.last_scan_at = datetime.now(timezone.utc)
         db.commit()

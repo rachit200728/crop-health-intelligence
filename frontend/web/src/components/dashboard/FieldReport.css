@@ -113,3 +113,8 @@
         display: none;
     }
 }
+
+.reports-empty {
+    font-size: 14px;
+    color: var(--text-muted);
+}

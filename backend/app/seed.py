@@ -3,7 +3,33 @@ from datetime import datetime, timedelta, timezone
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.models import Alert, Field
+from app.models import Alert, Detection, Field
+
+# (disease, severity, confidence, description, actions)
+HEALTHY = ("Healthy leaf", "low", 96, "No visible signs of disease on this leaf.", ["Continue routine monitoring"])
+MILDEW = (
+    "Powdery mildew",
+    "medium",
+    81,
+    "White powdery patches on the leaf surface.",
+    ["Improve air flow between plants", "Monitor neighbouring plants for 5 to 7 days"],
+)
+BLIGHT = (
+    "Leaf blight",
+    "high",
+    92,
+    "Brown, elongated lesions that spread quickly in warm, humid weather.",
+    ["Remove and destroy heavily infected leaves", "Apply a recommended fungicide within 48 hours"],
+)
+
+# One scan a week for 8 weeks, oldest first. The last entry matches the field's current status.
+HISTORY = {
+    "North field": [HEALTHY, HEALTHY, HEALTHY, MILDEW, MILDEW, BLIGHT, BLIGHT, BLIGHT],
+    "East plot": [HEALTHY, HEALTHY, HEALTHY, HEALTHY, HEALTHY, MILDEW, MILDEW, MILDEW],
+    "South field": [HEALTHY] * 8,
+    "West plot": [HEALTHY] * 8,
+    "River bank": [HEALTHY] * 8,
+}
 
 
 def seed(db: Session) -> None:
@@ -29,6 +55,7 @@ def seed(db: Session) -> None:
                     last_scan_at=now - timedelta(hours=hours),
                 )
             )
+        db.flush()
 
     if db.scalar(select(func.count()).select_from(Alert)) == 0:
         # (disease, crop, region, severity, cases, hours since reported)
@@ -51,5 +78,26 @@ def seed(db: Session) -> None:
                     reported_at=now - timedelta(hours=hours),
                 )
             )
+
+    if db.scalar(select(func.count()).select_from(Detection)) == 0:
+        by_name = {f.name: f for f in db.scalars(select(Field)).all()}
+        for name, scans in HISTORY.items():
+            field = by_name.get(name)
+            if field is None or field.last_scan_at is None:
+                continue
+            for index, (disease, severity, confidence, description, actions) in enumerate(scans):
+                weeks_back = len(scans) - 1 - index
+                db.add(
+                    Detection(
+                        field_id=field.id,
+                        disease=disease,
+                        crop=field.crop,
+                        confidence=confidence,
+                        severity=severity,
+                        description=description,
+                        actions=list(actions),
+                        created_at=field.last_scan_at - timedelta(weeks=weeks_back),
+                    )
+                )
 
     db.commit()

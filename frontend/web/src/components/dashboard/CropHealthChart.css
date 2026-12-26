@@ -68,3 +68,22 @@
 .chart-area {
     height: 200px;
 }
+
+.status-pill.warn {
+    background: #fdf3e6;
+    color: var(--risk-medium);
+}
+
+.status-pill.warn .status-dot {
+    background: var(--risk-medium);
+}
+
+.chart-empty {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    padding: 0 16px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+}

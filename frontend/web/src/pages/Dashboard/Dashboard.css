@@ -42,3 +42,54 @@
 .reports-row {
     margin-top: 20px;
 }
+
+.dash-skeleton {
+    height: 280px;
+    animation: dash-pulse 1.2s ease-in-out infinite;
+}
+
+.reports-row .dash-skeleton {
+    height: 200px;
+}
+
+@keyframes dash-pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dash-skeleton {
+        animation: none;
+    }
+}
+
+.dash-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-top: 20px;
+    padding: 40px 20px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.dash-retry {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 999px;
+    background: var(--ink);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}

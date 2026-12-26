@@ -90,3 +90,9 @@
     color: var(--text-muted);
     text-transform: capitalize;
 }
+
+.threat-empty {
+    font-size: 13px;
+    text-align: center;
+    color: var(--text-muted);
+}

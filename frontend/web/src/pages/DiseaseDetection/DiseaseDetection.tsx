@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import UploadArea from '../../components/detection/UploadArea';
 import ResultCard from '../../components/detection/ResultCard';
-import FieldPicker from '../../components/detection/FieldPicker';
+import FieldPicker from '../../components/detection/FIeldPicker';
 import { analyzeLeaf } from '../../services/detectionService';
 import { getFields } from '../../services/fieldService';
 import { getErrorMessage } from '../../utils/error';

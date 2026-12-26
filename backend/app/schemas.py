@@ -41,3 +41,34 @@ class DetectionOut(CamelModel):
     severity: Severity
     description: str
     actions: list[str]
+
+class ThreatOut(CamelModel):
+    name: str
+    field: str
+    level: Severity
+
+
+class ReportOut(CamelModel):
+    id: int
+    field: str
+    finding: str
+    level: Severity
+    time: str
+
+
+class TrendPoint(CamelModel):
+    week: str
+    health: int | None
+
+
+class DashboardOut(CamelModel):
+    fields_monitored: int
+    scanned_fields: int
+    avg_health: int | None
+    fields_at_risk: int
+    risk_score: int | None
+    risk_level: Severity | None
+    affected_area_pct: float | None
+    trend: list[TrendPoint]
+    threats: list[ThreatOut]
+    reports: list[ReportOut]
