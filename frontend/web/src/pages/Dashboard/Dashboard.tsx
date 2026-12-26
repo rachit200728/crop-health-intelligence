@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { Sprout, HeartPulse, Bug, ShieldAlert } from 'lucide-react';
 import StatCard from '../../components/dashboard/StatCard';
 import CropHealthChart from '../../components/dashboard/CropHealthChart';
@@ -6,41 +5,12 @@ import DiseaseRiskCard from '../../components/dashboard/DiseaseRiskCard';
 import WeatherCard from '../../components/dashboard/WeatherCard';
 import FieldReports from '../../components/dashboard/FieldReports';
 import { getDashboard } from '../../services/dashboardService';
-import { getErrorMessage } from '../../utils/error';
+import { useFetch } from '../../hooks/useFetch';
 import { RISK_LABEL } from '../../utils/risk';
-import type { DashboardData } from '../../types/dashboard';
 import './Dashboard.css';
 
-type LoadStatus = 'loading' | 'ready' | 'error';
-
 export default function Dashboard() {
-    const [data, setData] = useState<DashboardData | null>(null);
-    const [status, setStatus] = useState<LoadStatus>('loading');
-    const [loadError, setLoadError] = useState('');
-    const [attempt, setAttempt] = useState(0);
-
-    useEffect(() => {
-        let cancelled = false;
-        getDashboard()
-            .then((result) => {
-                if (cancelled) return;
-                setData(result);
-                setStatus('ready');
-            })
-            .catch((err) => {
-                if (cancelled) return;
-                setLoadError(getErrorMessage(err));
-                setStatus('error');
-            });
-        return () => {
-            cancelled = true;
-        };
-    }, [attempt]);
-
-    function handleRetry() {
-        setStatus('loading');
-        setAttempt((n) => n + 1);
-    }
+    const { data, status, error: loadError, retry } = useFetch(getDashboard);
 
     const d = status === 'ready' ? data : null;
     const dash = '–';
@@ -85,7 +55,7 @@ export default function Dashboard() {
             {status === 'error' && (
                 <div className="card dash-error">
                     <p>{loadError}</p>
-                    <button className="dash-retry" onClick={handleRetry}>
+                    <button className="dash-retry" onClick={retry}>
                         Try again
                     </button>
                 </div>

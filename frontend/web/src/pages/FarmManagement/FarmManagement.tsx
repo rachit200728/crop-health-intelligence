@@ -1,50 +1,24 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Plus, Search } from 'lucide-react';
 import FieldCard from '../../components/farms/FieldCard';
 import AddFieldModal from '../../components/farms/AddFieldModal';
 import { createField, deleteField, getFields } from '../../services/fieldService';
 import type { NewField } from '../../services/fieldService';
-import { getErrorMessage } from '../../utils/error';
-import type { Field } from '../../types/farm';
+import { useFetch } from '../../hooks/useFetch';
+import { getErrorMessage } from '../../utils/errors';
 import './FarmManagement.css';
 
-type LoadStatus = 'loading' | 'ready' | 'error';
-
 export default function FarmManagement() {
-    const [fields, setFields] = useState<Field[]>([]);
-    const [status, setStatus] = useState<LoadStatus>('loading');
-    const [loadError, setLoadError] = useState('');
-    const [attempt, setAttempt] = useState(0);
+    const { data, setData, status, error: loadError, retry } = useFetch(getFields);
     const [actionError, setActionError] = useState('');
     const [query, setQuery] = useState('');
     const [showModal, setShowModal] = useState(false);
 
-    useEffect(() => {
-        let cancelled = false;
-        getFields()
-            .then((data) => {
-                if (cancelled) return;
-                setFields(data);
-                setStatus('ready');
-            })
-            .catch((err) => {
-                if (cancelled) return;
-                setLoadError(getErrorMessage(err));
-                setStatus('error');
-            });
-        return () => {
-            cancelled = true;
-        };
-    }, [attempt]);
+    const fields = data ?? [];
 
-    function handleRetry() {
-        setStatus('loading');
-        setAttempt((n) => n + 1);
-    }
-
-    async function handleAdd(data: NewField) {
-        const created = await createField(data);
-        setFields((prev) => [created, ...prev]);
+    async function handleAdd(input: NewField) {
+        const created = await createField(input);
+        setData((prev) => [created, ...(prev ?? [])]);
         setActionError('');
         setShowModal(false);
     }
@@ -55,7 +29,7 @@ export default function FarmManagement() {
         if (!window.confirm(`Delete "${target.name}"? This cannot be undone.`)) return;
         try {
             await deleteField(id);
-            setFields((prev) => prev.filter((f) => f.id !== id));
+            setData((prev) => (prev ?? []).filter((f) => f.id !== id));
             setActionError('');
         } catch (err) {
             setActionError(getErrorMessage(err));
@@ -120,7 +94,7 @@ export default function FarmManagement() {
             {status === 'error' && (
                 <div className="card farms-error">
                     <p>{loadError}</p>
-                    <button className="farms-retry" onClick={handleRetry}>
+                    <button className="farms-retry" onClick={retry}>
                         Try again
                     </button>
                 </div>

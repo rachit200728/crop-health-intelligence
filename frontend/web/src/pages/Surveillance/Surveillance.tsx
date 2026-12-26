@@ -1,13 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Bell, MapPin, Bug, ShieldAlert } from 'lucide-react';
 import StatCard from '../../components/dashboard/StatCard';
 import AlertRow from '../../components/surveillance/AlertRow';
-import { getAlerts } from '../../services/alertServices';
-import { getErrorMessage } from '../../utils/error';
-import type { AlertFilter, DiseaseAlert } from '../../types/surveillance';
+import { getAlerts } from '../../services/alertService';
+import { useFetch } from '../../hooks/useFetch';
+import type { AlertFilter } from '../../types/surveillance';
 import './Surveillance.css';
-
-type LoadStatus = 'loading' | 'ready' | 'error';
 
 const filters: { label: string; value: AlertFilter }[] = [
     { label: 'All', value: 'all' },
@@ -17,35 +15,10 @@ const filters: { label: string; value: AlertFilter }[] = [
 ];
 
 export default function Surveillance() {
-    const [alerts, setAlerts] = useState<DiseaseAlert[]>([]);
-    const [status, setStatus] = useState<LoadStatus>('loading');
-    const [loadError, setLoadError] = useState('');
-    const [attempt, setAttempt] = useState(0);
+    const { data, status, error: loadError, retry } = useFetch(getAlerts);
     const [filter, setFilter] = useState<AlertFilter>('all');
 
-    useEffect(() => {
-        let cancelled = false;
-        getAlerts()
-            .then((data: DiseaseAlert[]) => {
-                if (cancelled) return;
-                setAlerts(data);
-                setStatus('ready');
-            })
-            .catch((err: unknown) => {
-                if (cancelled) return;
-                setLoadError(getErrorMessage(err));
-                setStatus('error');
-            });
-        return () => {
-            cancelled = true;
-        };
-    }, [attempt]);
-
-    function handleRetry() {
-        setStatus('loading');
-        setAttempt((n) => n + 1);
-    }
-
+    const alerts = data ?? [];
     const ready = status === 'ready';
     const dash = '–';
 
@@ -95,7 +68,7 @@ export default function Surveillance() {
             {status === 'error' && (
                 <div className="card surv-error">
                     <p>{loadError}</p>
-                    <button className="surv-retry" onClick={handleRetry}>
+                    <button className="surv-retry" onClick={retry}>
                         Try again
                     </button>
                 </div>

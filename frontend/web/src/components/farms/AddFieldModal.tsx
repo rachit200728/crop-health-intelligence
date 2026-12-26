@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { X } from 'lucide-react';
 import type { NewField } from '../../services/fieldService';
-import { getErrorMessage } from '../../utils/error';
+import { getErrorMessage } from '../../utils/errors';
 import './AddFieldModal.css';
 
 const crops = ['Wheat', 'Rice', 'Maize', 'Sugarcane', 'Potato', 'Tomato', 'Cotton'];
